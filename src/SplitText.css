@@ -1,0 +1,30 @@
+.split-text{
+  display:block;
+  margin:0;
+  perspective:900px;
+}
+
+.split-text__clip{
+  display:inline-block;
+  overflow:hidden;
+  vertical-align:top;
+}
+
+.split-text__character{
+  display:inline-block;
+  transform-origin:50% 100%;
+}
+
+/* Existing heading rules make generic spans block-level; title fragments must stay inline. */
+.about-copy h2.split-text .split-text__clip,
+.about-copy h2.split-text .split-text__character,
+.contact-main h2.split-text .split-text__clip,
+.contact-main h2.split-text .split-text__character,
+.projects-mobile__heading h2.split-text .split-text__clip,
+.projects-mobile__heading h2.split-text .split-text__character{
+  display:inline-block;
+}
+
+@media(prefers-reduced-motion:reduce){
+  .split-text__character{transform:none!important;opacity:1!important;will-change:auto!important}
+}
