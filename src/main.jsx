@@ -25,7 +25,7 @@ const campusItems = [
 const stats = [
   { value: '30,159', label: '建模样本', en: 'MODELING SAMPLES' },
   { value: '602', label: '有效问卷', en: 'VALID SURVEY RESPONSES' },
-  { value: '3', label: '完整研究项目', en: 'END-TO-END PROJECTS' },
+  { value: '4', label: '完整研究项目', en: 'END-TO-END PROJECTS' },
   { value: 'AI-ASSISTED', label: '信息整理 · 分析辅助 · 重复任务提效', en: 'WORKFLOW' , kind: 'workflow' },
 ]
 

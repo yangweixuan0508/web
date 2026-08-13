@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText, X } from 'lucide-react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects } from './projects'
@@ -25,6 +25,7 @@ function DetailPanel({ project, side, isActive }) {
     <p className="project-detail__eyebrow">BUSINESS VALUE</p>
     <dl>{project.businessValue.map(([title, description]) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
     <p className="project-closing">{project.closingLine}</p>
+    {project.reportHref && <a className="project-report-link" href={project.reportHref} target="_blank" rel="noreferrer"><FileText size={14} /> 查看完整研究报告 <ArrowUpRight size={14} /></a>}
   </div>
 }
 
@@ -45,6 +46,7 @@ function MobileProject({ project, onOpen, shouldLoad }) {
       <div><p>BUSINESS VALUE</p><dl>{project.businessValue.map(([title, description]) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl></div>
     </div>
     <strong>{project.closingLine}</strong>
+    {project.reportHref && <a className="mobile-project__report" href={project.reportHref} target="_blank" rel="noreferrer"><FileText size={15} /> 查看完整研究报告 <ArrowUpRight size={15} /></a>}
     <span className="mobile-project__capability">{project.capabilityTag}</span>
   </article>
 }
@@ -180,7 +182,7 @@ export default function ProjectsShowcase() {
         // rather than an empty dark screen, then opens into the full research board as the visitor continues.
         gsap.set(cards[0], { ...cardStates.current, autoAlpha: .94, clipPath: 'inset(0 0 58% 0)', pointerEvents: 'auto' })
         gsap.set(cards[1], { ...cardStates.next, clipPath: 'inset(0 0 100% 0)' })
-        gsap.set(cards[2], { ...cardStates.farBelow, clipPath: 'inset(0 0 100% 0)' })
+        gsap.set(cards.slice(2), { ...cardStates.farBelow, clipPath: 'inset(0 0 100% 0)' })
         gsap.set(cardImages, { scale: 1.1, yPercent: 4, transformOrigin: '50% 50%' })
         gsap.set([...leftPanels, ...rightPanels, ...counters], { autoAlpha: 0 })
         gsap.set(leftPanels.slice(1), { x: -24 })
@@ -200,7 +202,7 @@ export default function ProjectsShowcase() {
           scrollTrigger: {
             trigger: section,
             start: 'top top',
-            end: '+=440%',
+            end: '+=550%',
             pin,
             scrub: 1.05,
             anticipatePin: 1,
@@ -214,7 +216,7 @@ export default function ProjectsShowcase() {
               else releaseMotionSurfaces()
             },
             onUpdate: (self) => {
-              const nextIndex = self.progress < .35 ? 0 : self.progress < .58 ? 1 : 2
+              const nextIndex = self.progress < .27 ? 0 : self.progress < .48 ? 1 : self.progress < .69 ? 2 : 3
               if (activeIndexRef.current !== nextIndex) {
                 activeIndexRef.current = nextIndex
                 setActiveIndex(nextIndex)
@@ -261,19 +263,20 @@ export default function ProjectsShowcase() {
 
         addTransition(0, 1, 1.48)
         addTransition(1, 2, 2.55)
+        addTransition(2, 3, 3.62)
 
         timeline
-          .to(leftPanels[2], { x: -48, autoAlpha: 0, duration: .32 }, 3.65)
-          .to(rightPanels[2], { x: 48, autoAlpha: 0, duration: .32 }, 3.65)
-          .to(cards[2], { ...cardStates.previous, pointerEvents: 'none', duration: .36 }, 3.65)
-          .to([prompt, progress, headerEyebrow, headerCopy], { autoAlpha: 0, duration: .28 }, 3.65)
-          .to(counters[2], { autoAlpha: .35, duration: .26 }, 3.65)
-          .to(stageContent, { pointerEvents: 'none', duration: .01 }, 3.89)
-          .to(summary, { autoAlpha: 1, pointerEvents: 'auto', duration: .38, ease: 'power3.out' }, 3.81)
-          .fromTo(summaryTags, { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .08, duration: .42, ease: 'power3.out' }, 3.83)
-          .fromTo(summaryLines, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .07, duration: .38, ease: 'power3.out' }, 3.97)
-          .fromTo(summaryFinal, { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .48, ease: 'power3.out' }, 4.11)
-          .to({}, { duration: .62 }, 4.45)
+          .to(leftPanels[3], { x: -48, autoAlpha: 0, duration: .32 }, 4.72)
+          .to(rightPanels[3], { x: 48, autoAlpha: 0, duration: .32 }, 4.72)
+          .to(cards[3], { ...cardStates.previous, pointerEvents: 'none', duration: .36 }, 4.72)
+          .to([prompt, progress, headerEyebrow, headerCopy], { autoAlpha: 0, duration: .28 }, 4.72)
+          .to(counters[3], { autoAlpha: .35, duration: .26 }, 4.72)
+          .to(stageContent, { pointerEvents: 'none', duration: .01 }, 4.96)
+          .to(summary, { autoAlpha: 1, pointerEvents: 'auto', duration: .38, ease: 'power3.out' }, 4.88)
+          .fromTo(summaryTags, { y: 34, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .08, duration: .42, ease: 'power3.out' }, 4.9)
+          .fromTo(summaryLines, { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, stagger: .07, duration: .38, ease: 'power3.out' }, 5.04)
+          .fromTo(summaryFinal, { y: 36, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .48, ease: 'power3.out' }, 5.18)
+          .to({}, { duration: .62 }, 5.52)
 
         return releaseMotionSurfaces
       })
@@ -342,7 +345,7 @@ export default function ProjectsShowcase() {
     <div className="projects-pin" ref={pinRef}>
       <div className="project-header shell">
         <div className="section-eyebrow is-light"><span>02</span><p>SELECTED WORK / 精选项目</p></div>
-        <p>THREE STUDIES · ONE OPERATIONAL LOGIC</p>
+        <p>FOUR STUDIES · ONE OPERATIONAL LOGIC</p>
       </div>
 
       <div className="project-progress" aria-hidden="true"><span /><i className="project-progress__fill" /></div>
@@ -361,8 +364,8 @@ export default function ProjectsShowcase() {
         <div className="project-side project-side--right">{projects.map((project, index) => <DetailPanel key={project.id} project={project} side="right" isActive={index === activeIndex} />)}</div>
       </div>
 
-      <div className="project-counter" aria-hidden="true">{projects.map((project) => <span className="project-counter__value" key={project.id}>{project.no} / 03</span>)}</div>
-      <p className="sr-only" aria-live="polite">当前项目：{projects[activeIndex].no} / 03，{projects[activeIndex].title}</p>
+      <div className="project-counter" aria-hidden="true">{projects.map((project) => <span className="project-counter__value" key={project.id}>{project.no} / 04</span>)}</div>
+      <p className="sr-only" aria-live="polite">当前项目：{projects[activeIndex].no} / 04，{projects[activeIndex].title}</p>
       <div className="project-scroll-prompt"><span>SCROLL</span><ArrowDown size={15} /></div>
 
       <div className="project-summary shell">

@@ -44,3 +44,6 @@
 }
 
 @media(prefers-reduced-motion:reduce){.mobile-project__media{clip-path:none!important}.project-image__asset{transform:none!important}}
+
+/* The report is a second-layer artifact for the fourth case, not another dense panel. */
+.project-report-link,.mobile-project__report{display:inline-flex;align-items:center;gap:8px;width:max-content;margin-top:22px;color:#dfe7dd;border-bottom:1px solid rgba(223,231,221,.7);font:10px/1.5 var(--mono);text-decoration:none;transition:color 180ms ease,border-color 180ms ease}.project-report-link:hover,.project-report-link:focus-visible,.mobile-project__report:hover,.mobile-project__report:focus-visible{color:#bdcdb8;border-color:#bdcdb8}.mobile-project__report{margin-top:22px;font-size:11px}
